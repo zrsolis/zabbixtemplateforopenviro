@@ -1,0 +1,291 @@
+zabbix_export:
+  version: '7.4'
+  template_groups:
+    - uuid: c11f760855934b75a49376017d189e8f
+      name: 'Templates/Environmental Sensors'
+  templates:
+    - uuid: 441365a35de04b88809dcc2279f0ee7a
+      template: OpenViro
+      name: OpenViro
+      groups:
+        - name: 'Templates/Environmental Sensors'
+      items:
+        - uuid: 511151b29196408facff79e5d88e45f1
+          name: Alias
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.1.5.0]'
+          key: alias
+          delay: 24h
+          value_type: TEXT
+          inventory_link: ALIAS
+        - uuid: 78711d82c1474c78bba62cad50f59f50
+          name: Location
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.1.6.0]'
+          key: location
+          delay: 24h
+          value_type: TEXT
+          inventory_link: LOCATION
+        - uuid: a0d03576b3fb472ea3bb7d4f4dd2d625
+          name: Name
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.1.1.0]'
+          key: name
+          delay: 24h
+          value_type: TEXT
+          inventory_link: NAME
+        - uuid: e35c363810fa4693bfcd5cfdb18775ff
+          name: 'Relative Humiditiy - Front'
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.99.1.1.2.4.0]'
+          key: rh-front
+          value_type: FLOAT
+          units: '%'
+          description: 'Front-connected sensor Relative Humidity Percentage'
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.001'
+        - uuid: 9a7ff746946143fe878de2da38931a90
+          name: 'Relative Humiditiy - Rear'
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.99.1.2.2.4.0]'
+          key: rh-rear
+          value_type: FLOAT
+          units: '%'
+          description: 'Rear-connected sensor Relative Humidity Percentage'
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.001'
+        - uuid: f08c247acacd41b0bcf73fa9ce4e4ca7
+          name: 'Temperature - Front'
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.99.1.1.1.4.0]'
+          key: temp-front
+          value_type: FLOAT
+          units: C
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.01'
+        - uuid: c90bafb779d34054a3f9e6773e74cf81
+          name: 'Temperature - Rear'
+          type: SNMP_AGENT
+          snmp_oid: 'get[1.3.6.1.2.1.99.1.2.1.4.0]'
+          key: temp-rear
+          value_type: FLOAT
+          units: C
+          description: 'Rear-connected sensor Temperature'
+          preprocessing:
+            - type: MULTIPLIER
+              parameters:
+                - '0.01'
+      dashboards:
+        - uuid: eac4667b8885491195fb0053cd052bc3
+          name: 'OpenViro Monitoring'
+          pages:
+            - widgets:
+                - type: svggraph
+                  name: Temperature
+                  width: '23'
+                  height: '6'
+                  fields:
+                    - type: INTEGER
+                      name: ds.0.color_palette
+                      value: '0'
+                    - type: INTEGER
+                      name: ds.0.fill
+                      value: '0'
+                    - type: STRING
+                      name: ds.0.items.0
+                      value: 'Temperature - Front'
+                    - type: STRING
+                      name: ds.0.items.1
+                      value: 'Temperature - Rear'
+                    - type: INTEGER
+                      name: ds.0.width
+                      value: '2'
+                    - type: STRING
+                      name: lefty_max
+                      value: '60'
+                    - type: STRING
+                      name: lefty_min
+                      value: '0'
+                    - type: STRING
+                      name: reference
+                      value: FQEXY
+                    - type: INTEGER
+                      name: righty
+                      value: '0'
+                - type: svggraph
+                  name: Humidity
+                  'y': '6'
+                  width: '23'
+                  height: '6'
+                  fields:
+                    - type: INTEGER
+                      name: ds.0.color_palette
+                      value: '11'
+                    - type: INTEGER
+                      name: ds.0.fill
+                      value: '0'
+                    - type: STRING
+                      name: ds.0.items.0
+                      value: 'Relative Humiditiy - Front'
+                    - type: STRING
+                      name: ds.0.items.1
+                      value: 'Relative Humiditiy - Rear'
+                    - type: INTEGER
+                      name: ds.0.width
+                      value: '2'
+                    - type: STRING
+                      name: lefty_max
+                      value: '100'
+                    - type: STRING
+                      name: lefty_min
+                      value: '0'
+                    - type: STRING
+                      name: reference
+                      value: KYIVQ
+                    - type: INTEGER
+                      name: righty
+                      value: '0'
+                - type: item
+                  name: 'Front Sensor Temperature'
+                  x: '23'
+                  width: '12'
+                  height: '3'
+                  hide_header: 'YES'
+                  fields:
+                    - type: STRING
+                      name: description
+                      value: '{HOST.NAME} Front Sensor Temperature'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: OpenViro
+                        key: temp-front
+                    - type: INTEGER
+                      name: show.0
+                      value: '1'
+                    - type: INTEGER
+                      name: show.1
+                      value: '2'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                - type: item
+                  name: 'Rear Sensor Temperature'
+                  x: '23'
+                  'y': '3'
+                  width: '12'
+                  height: '3'
+                  hide_header: 'YES'
+                  fields:
+                    - type: STRING
+                      name: description
+                      value: '{HOST.NAME} Rear Sensor Temperature'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: OpenViro
+                        key: temp-rear
+                    - type: INTEGER
+                      name: show.0
+                      value: '1'
+                    - type: INTEGER
+                      name: show.1
+                      value: '2'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                - type: item
+                  name: 'Front Relative Humidity'
+                  x: '23'
+                  'y': '6'
+                  width: '12'
+                  height: '3'
+                  hide_header: 'YES'
+                  fields:
+                    - type: STRING
+                      name: description
+                      value: '{HOST.NAME} Front Sensor RH%'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: OpenViro
+                        key: rh-front
+                    - type: INTEGER
+                      name: show.0
+                      value: '1'
+                    - type: INTEGER
+                      name: show.1
+                      value: '2'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                - type: item
+                  name: 'Rear Sensor Relative Humidity'
+                  x: '23'
+                  'y': '9'
+                  width: '12'
+                  height: '3'
+                  hide_header: 'YES'
+                  fields:
+                    - type: STRING
+                      name: description
+                      value: '{HOST.NAME} Rear Sensor RH%'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: OpenViro
+                        key: rh-rear
+                    - type: INTEGER
+                      name: show.0
+                      value: '1'
+                    - type: INTEGER
+                      name: show.1
+                      value: '2'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+  graphs:
+    - uuid: 23131e14ff044ffbae461dd1cce2dd1b
+      name: 'OpenViro - Front - RH%'
+      ymin_type_1: FIXED
+      ymax_type_1: FIXED
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: OpenViro
+            key: rh-front
+    - uuid: 311a8dc7dd4244bcb321a7cd2952333b
+      name: 'OpenViro - Front - Temperature'
+      yaxismax: '0'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: OpenViro
+            key: temp-front
+    - uuid: 07327a86389c4e42a44be1d7018cd4d6
+      name: 'OpenViro - Rear - RH%'
+      ymin_type_1: FIXED
+      ymax_type_1: FIXED
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: OpenViro
+            key: rh-rear
+    - uuid: 83cf98a7db04417488b7e7b451e37cd3
+      name: 'OpenViro - Rear - Temperature'
+      yaxismax: '0'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: OpenViro
+            key: temp-rear
